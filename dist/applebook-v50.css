@@ -1,0 +1,94 @@
+/* Apple Book v50 — restrained finishing layer for the existing burgundy glass design. */
+:root { --ab-v50-shadow: 0 18px 46px rgba(0,0,0,.28); }
+
+/* Bottom dock: keep the familiar six-tab layout, improve depth and edge discipline. */
+html.tg-on #tg-bar {
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(94vw, 456px);
+  min-height: 76px;
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.34),
+              inset 0 -1px 0 rgba(255,255,255,.045),
+              0 18px 46px rgba(0,0,0,.48),
+              0 4px 12px rgba(0,0,0,.2);
+}
+html.tg-on #tg-bar::before { z-index: 0; opacity: .82; }
+html.tg-on #tg-bar .tg-tab { min-width: 0; min-height: 54px; touch-action: manipulation; }
+html.tg-on #tg-bar .tg-tab:focus-visible { outline: 2px solid rgba(255,220,233,.92); outline-offset: -3px; }
+html.tg-on #tg-bar .tg-tab .stk { overflow: hidden; }
+html.tg-on #tg-bar .tg-tab.on .stk {
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.68),
+              0 8px 22px rgba(0,0,0,.32),
+              0 0 18px color-mix(in srgb, var(--c2) 58%, transparent);
+}
+html.tg-on #tg-bar .tg-badge { border: 1px solid rgba(255,255,255,.72); }
+
+/* Chat: stable message sizing, clean media cards, and a more deliberate composer. */
+html.tg-on #ct.tg-chat #mb {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(188,105,137,.5) transparent;
+  scroll-padding-block: 14px;
+}
+html.tg-on #ct.tg-chat #mb .bm {
+  max-width: min(80%, 560px);
+  line-height: 1.5;
+  letter-spacing: .002em;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.07);
+}
+html.tg-on #ct.tg-chat #mb .bm.me { border: 1px solid rgba(255,190,211,.22); }
+html.tg-on #ct.tg-chat #mb .bm.th { border: 1px solid rgba(255,255,255,.075); }
+.ab-msg-image-link { display: block; max-width: 100%; overflow: hidden; border-radius: 13px; }
+.ab-msg-image { display: block; max-width: min(100%, 420px); max-height: min(58vh, 460px); object-fit: contain; background: rgba(0,0,0,.12); }
+.ab-msg-image.ab-image-unavailable { width: 190px; height: 90px; object-fit: contain; padding: 12px; color: var(--tx); }
+.ab-file-link {
+  display: inline-flex; align-items: center; gap: 9px; max-width: min(100%, 360px);
+  padding: 10px 13px; border: 1px solid rgba(255,255,255,.14); border-radius: 13px;
+  background: rgba(255,255,255,.075); color: inherit; text-decoration: none;
+  overflow-wrap: anywhere; transition: background .18s, border-color .18s, transform .18s;
+}
+.ab-file-link::before { content: "FILE"; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.12); font: 800 9px/1 system-ui; letter-spacing: .08em; }
+.ab-file-link:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.25); transform: translateY(-1px); }
+.ab-chat-file-chip {
+  display: flex; align-items: center; gap: 10px; width: fit-content; max-width: min(100%, 420px);
+  margin: 8px 0 4px; padding: 7px 9px; border: 1px solid var(--ln);
+  border-radius: 14px; background: color-mix(in srgb, var(--cd) 88%, var(--ab-accent, #8f2947));
+  box-shadow: 0 5px 16px rgba(0,0,0,.1); color: var(--tx); box-sizing: border-box;
+}
+.ab-chat-file-chip img { width: 42px; height: 42px; flex: none; object-fit: cover; border-radius: 9px; background: var(--sd); }
+.ab-chat-file-meta { min-width: 0; max-width: 290px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 650; }
+.ab-chat-file-remove { flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(120,40,65,.12); color: var(--tx); font: 600 19px/1 system-ui; cursor: pointer; }
+.ab-chat-file-remove:hover { background: rgba(180,60,95,.22); }
+.ab-chat-composer { gap: 8px; border-radius: 24px; transition: border-color .18s, box-shadow .18s; }
+.ab-chat-composer:focus-within { border-color: color-mix(in srgb, var(--ab-accent, #8f2947) 55%, var(--ln)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ab-accent, #8f2947) 13%, transparent), 0 9px 28px rgba(0,0,0,.16); }
+.ab-chat-icon, .ab-chat-send { touch-action: manipulation; }
+.ab-chat-send { box-shadow: 0 7px 18px color-mix(in srgb, var(--ab-accent, #8f2947) 34%, transparent); }
+
+/* Groups, channels, admin and settings surfaces share one quiet visual language. */
+html.tg-on #ct .abx-page { padding-bottom: max(112px, calc(112px + env(safe-area-inset-bottom, 0px))); }
+html.tg-on #ct .abx-card { border-radius: 22px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 14px 34px rgba(0,0,0,.2) !important; }
+html.tg-on #ct .abx-page-head { margin-bottom: 18px; }
+html.tg-on #ct .abx-page-head h2 { line-height: 1.08; }
+html.tg-on #ct .abx-community { min-height: 72px; gap: 12px; }
+html.tg-on #ct .abx-community-main { min-width: 0; }
+html.tg-on #ct .abx-community-main b, html.tg-on #ct .abx-community-main small { overflow-wrap: anywhere; }
+html.tg-on #ct .abx-admin, html.tg-on #ct .abx-admin section { border-radius: 18px; }
+html.tg-on #ct .abx-admin input, html.tg-on #ct .abx-admin select, html.tg-on #ct .abx-admin textarea { min-height: 42px; box-sizing: border-box; }
+html.tg-on .tgp-card { border-radius: 18px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 10px 26px rgba(0,0,0,.16); }
+html.tg-on .tgg { overflow: hidden; border-radius: 18px; }
+html.tg-on .tgrow { min-height: 58px; }
+html.tg-on .tgbtn, html.tg-on .tgpill { min-height: 40px; border-radius: 13px; }
+html.tg-on .tgfoot { line-height: 1.55; }
+
+@media (max-width: 600px) {
+  html.tg-on #tg-bar { width: calc(100vw - 18px); min-height: 72px; }
+  html.tg-on #tg-bar .tg-tab { min-height: 50px; }
+  html.tg-on #ct.tg-chat #mb .bm { max-width: 86%; }
+  .ab-msg-image { max-width: min(100%, calc(100vw - 112px)); max-height: min(52vh, 380px); }
+  .ab-chat-file-chip { max-width: 100%; }
+  .ab-chat-file-meta { max-width: min(58vw, 250px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-file-link, .ab-chat-composer, .ab-chat-send { transition: none !important; }
+}

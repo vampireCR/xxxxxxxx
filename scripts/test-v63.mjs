@@ -1,0 +1,12 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+const root = new URL('../', import.meta.url).pathname;
+const js = await readFile(join(root,'applebook-v63.js'),'utf8');
+const sql = await readFile(join(root,'supabase/migrations/20261231_v63_social_platform.sql'),'utf8');
+const html = await readFile(join(root,'index.html'),'utf8');
+const sw = await readFile(join(root,'sw.js'),'utf8');
+for (const token of ['ab_stories','ab_pinned_chats','ab_best_friends','ab_bookmarks','ab_polls','ab_wallet_transfer','ab_call_sessions','SIGNED_OUT','ABv63']) if (!js.includes(token)) throw new Error(`v63 JS missing ${token}`);
+for (const token of ['enable row level security','ab_wallet_transfer','story-media','ab_call_signals','ab_user_achievements','ab_poll_votes']) if (!sql.toLowerCase().includes(token.toLowerCase())) throw new Error(`v63 migration missing ${token}`);
+if (!html.includes('applebook-v63.js') || !html.includes('applebook-v63.css')) throw new Error('v63 module not included in app shell');
+if (!sw.includes('applebook-shell-v63') || !sw.includes('./applebook-v63.js')) throw new Error('v63 service worker cache is stale');
+console.log('v63 feature foundation checks passed.');

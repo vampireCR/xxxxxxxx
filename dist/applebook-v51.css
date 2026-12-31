@@ -1,0 +1,227 @@
+/* Apple Book v51 — Winter Atelier visual system.
+   A final, additive skin: preserves the existing burgundy identity and all component behaviour. */
+:root {
+  --ab51-rose: #c87996;
+  --ab51-rose-bright: #e6a6bb;
+  --ab51-wine: #74283f;
+  --ab51-plum: #261923;
+  --ab51-ice: #eaf0f7;
+  --ab51-line: rgba(255,255,255,.105);
+  --ab51-glass: rgba(42,27,38,.78);
+  --ab51-shadow: 0 22px 58px rgba(0,0,0,.30);
+  --ab51-ease: cubic-bezier(.2,.8,.2,1);
+}
+
+/* A more atmospheric burgundy canvas, with a soft rose light source. */
+html.tg-on body {
+  background:
+    radial-gradient(ellipse 105% 38% at 50% -8%, rgba(133,55,83,.28), transparent 72%),
+    radial-gradient(ellipse 70% 32% at 100% 42%, rgba(83,43,68,.16), transparent 76%),
+    linear-gradient(180deg, #171017 0%, #120e14 58%, #100d12 100%);
+  color: #f6eff3;
+}
+html.tg-on #mn { max-width: 720px; padding-inline: 14px; }
+html.tg-on #ct { min-width: 0; }
+html.tg-on #ct:not(.tg-chat) { padding-top: max(12px, env(safe-area-inset-top)); }
+html.tg-on #ct :is(.tgv,.abx-page) { color: #f4edf2; }
+html.tg-on #ct :is(h1,h2,h3) { text-wrap: balance; }
+html.tg-on #ct .abx-page-head { margin: 7px 2px 20px; }
+html.tg-on #ct .abx-page-head h2,
+html.tg-on #ct .tgv h1 {
+  color: #fff5f8 !important;
+  letter-spacing: -.045em;
+  text-shadow: 0 5px 24px rgba(202,105,143,.13);
+}
+html.tg-on #ct .abx-page-head h2 { font-size: clamp(27px,5vw,34px); font-weight: 780; }
+html.tg-on #ct .tgv h1 { font-size: clamp(29px,5.5vw,36px); line-height: 1.05; }
+html.tg-on #ct .abx-sub,
+html.tg-on #ct .tgv .mu { color: #bdaeb8 !important; }
+
+/* Refined glass cards for feeds, groups, settings, admin and notifications. */
+html.tg-on #ct :is(.c,.abx-card,.tgp-card,.abx-community,.abx-admin section,.abx-preview-card,.tga-card,.lcard,.bcard) {
+  border: 1px solid rgba(255,232,241,.105) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(148deg, rgba(255,255,255,.082), rgba(255,255,255,.026) 58%, rgba(185,94,128,.035)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.105), 0 14px 38px rgba(0,0,0,.19) !important;
+}
+html.tg-on #ct :is(.abx-card,.tgp-card,.abx-admin section) { padding: 17px !important; }
+html.tg-on #ct :is(.abx-community,.tgrow,.tgp-row) { transition: background .22s var(--ab51-ease), border-color .22s, transform .22s var(--ab51-ease); }
+html.tg-on #ct :is(.abx-community,.tgrow):active { transform: scale(.988); }
+html.tg-on #ct :is(.abx-pill,.tg-tag,.tg-badge,.abx-badge) { border: 1px solid rgba(255,255,255,.12); }
+html.tg-on #ct .abx-community-icon { box-shadow: inset 0 1px 1px rgba(255,255,255,.38), 0 8px 20px rgba(0,0,0,.2); }
+
+/* Bottom dock: a compact jewel-like piece of burgundy glass. */
+html.tg-on #tg-bar {
+  width: min(94vw, 468px);
+  min-height: 76px;
+  padding: 6px;
+  border-radius: 29px;
+  border: 1px solid rgba(255,235,243,.24);
+  background:
+    radial-gradient(130% 110% at 50% -35%, rgba(255,255,255,.23), transparent 58%),
+    linear-gradient(155deg, rgba(92,43,64,.88), rgba(35,20,31,.94) 52%, rgba(48,25,39,.91)) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  backdrop-filter: blur(30px) saturate(185%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.38), inset 0 -1px 0 rgba(255,255,255,.055),
+              0 22px 52px rgba(0,0,0,.48), 0 4px 13px rgba(0,0,0,.26),
+              0 0 0 1px rgba(7,4,8,.28);
+  isolation: isolate;
+}
+html.tg-on #tg-bar::before {
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.15), transparent 38%, rgba(0,0,0,.12));
+  opacity: .9;
+}
+html.tg-on #tg-bar::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(70% 90% at 50% 115%, rgba(202,111,148,.17), transparent 78%);
+}
+html.tg-on #tg-bar .tg-thumb {
+  top: 5px; bottom: 5px; left: 5px;
+  width: calc((100% - 10px)/6);
+  border-radius: 23px;
+  background: linear-gradient(155deg, rgba(229,157,184,.28), rgba(153,67,101,.23) 55%, rgba(255,255,255,.075));
+  border: 1px solid rgba(255,221,234,.23);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.32), inset 0 -1px 0 rgba(255,255,255,.08), 0 5px 20px rgba(8,3,8,.24), 0 0 20px rgba(198,103,143,.12);
+}
+html.tg-on #tg-bar .tg-tab {
+  min-width: 0; min-height: 58px; gap: 2px; padding: 2px 0 1px;
+  color: rgba(255,244,249,.65); border-radius: 22px;
+  transition: color .22s, transform .3s var(--ab51-ease), opacity .22s;
+}
+html.tg-on #tg-bar .tg-tab .stk {
+  width: 37px !important; height: 37px !important; display: grid; place-items: center;
+  border-radius: 13px; color: rgba(255,239,246,.84); opacity: .9;
+  transition: transform .38s var(--ab51-ease), filter .28s, color .2s;
+}
+html.tg-on #tg-bar .tg-tab .tgi { width: 21px; height: 21px; stroke-width: 1.75; }
+html.tg-on #tg-bar .tg-tab .lb { display: block; max-width: 100%; font-size: 9px; line-height: 1.1; font-weight: 650; letter-spacing: .015em; opacity: .76; transform: none; color: #f8edf2; }
+html.tg-on #tg-bar .tg-tab.on { color: #fff; }
+html.tg-on #tg-bar .tg-tab.on .stk {
+  color: #fff; opacity: 1; transform: translateY(-1px) scale(1.09) !important;
+  filter: drop-shadow(0 2px 7px rgba(255,215,231,.32));
+}
+html.tg-on #tg-bar .tg-tab.on .lb { opacity: 1; font-weight: 780; }
+html.tg-on #tg-bar .tg-tab:active .stk { transform: scale(.91) !important; }
+html.tg-on #tg-bar .tg-badge { top: 3px; left: calc(50% + 9px); box-shadow: 0 0 0 2px #291923, 0 3px 10px rgba(0,0,0,.3); }
+
+/* Chat header and conversation stage. */
+html.tg-on #ct.tg-chat { padding-top: max(4px, env(safe-area-inset-top)); }
+html.tg-on #ct.tg-chat .ph {
+  min-height: 58px; margin: 0 -2px 8px; padding: 7px 10px;
+  border: 1px solid rgba(255,235,243,.095); border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 8px 24px rgba(0,0,0,.13);
+}
+html.tg-on #ct.tg-chat .ph :is(a,button) { border-radius: 13px; }
+html.tg-on #ct.tg-chat #mb {
+  padding: 14px 5px 18px !important;
+  gap: 5px;
+  background: radial-gradient(ellipse 100% 50% at 50% 100%, rgba(111,58,81,.075), transparent 75%);
+}
+html.tg-on #ct.tg-chat #mb .bm {
+  position: relative; max-width: min(82%, 570px); padding: 9px 12px 7px;
+  border-radius: 18px; line-height: 1.48; overflow-wrap: anywhere;
+  box-shadow: 0 6px 19px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.075);
+  transition: border-color .2s, box-shadow .2s;
+}
+html.tg-on #ct.tg-chat #mb .bm.th {
+  border: 1px solid rgba(255,255,255,.085);
+  border-bottom-left-radius: 6px;
+  background: linear-gradient(145deg, rgba(64,49,62,.92), rgba(38,29,39,.96)) !important;
+  color: #f6eff3;
+}
+html.tg-on #ct.tg-chat #mb .bm.me {
+  border: 1px solid rgba(238,167,192,.23);
+  border-bottom-right-radius: 6px;
+  background: linear-gradient(145deg, #a54e6b, #7e304c 72%, #6d2942) !important;
+  color: #fff;
+  box-shadow: 0 7px 20px rgba(89,27,51,.22), inset 0 1px 0 rgba(255,255,255,.2);
+}
+html.tg-on #ct.tg-chat #mb .bm.cont { margin-top: -3px; }
+html.tg-on #ct.tg-chat #mb .bm small { opacity: .72; font-size: 10px; }
+html.tg-on #ct.tg-chat #mb .dp span { border: 1px solid rgba(255,255,255,.09); background: rgba(38,29,39,.82); color: #d1c1cb; padding: 4px 12px; }
+html.tg-on #ct.tg-chat .tgchat-empty { border: 1px dashed rgba(255,220,235,.17); border-radius: 24px; background: rgba(255,255,255,.025); }
+
+/* Composer, attachment picker and media previews. */
+html.tg-on #ct.tg-chat #ab-chat-composer,
+html.tg-on #ct.tg-chat .ab-chat-composer {
+  border: 1px solid rgba(255,226,237,.17) !important;
+  border-radius: 25px !important;
+  background: linear-gradient(145deg, rgba(79,49,67,.92), rgba(35,26,36,.96)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.17), 0 12px 32px rgba(0,0,0,.3) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%); backdrop-filter: blur(24px) saturate(155%);
+}
+html.tg-on #ct.tg-chat .ab-chat-textarea,
+html.tg-on #ct.tg-chat #mt { color: #fff7fa !important; }
+html.tg-on #ct.tg-chat .ab-chat-textarea::placeholder,
+html.tg-on #ct.tg-chat #mt::placeholder { color: #c5b1bc !important; }
+html.tg-on #ct.tg-chat .ab-chat-icon { border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.065) !important; }
+html.tg-on #ct.tg-chat .ab-chat-send { background: linear-gradient(145deg, #e0a0b8, #a94b6d 65%, #87334f) !important; box-shadow: 0 6px 18px rgba(173,67,104,.35), inset 0 1px 0 rgba(255,255,255,.4); }
+html.tg-on #ct.tg-chat :is(.ab-chat-file-chip,.ab-attach-menu,.ab-chat-pop) {
+  border: 1px solid rgba(255,232,241,.14); border-radius: 17px;
+  background: linear-gradient(145deg, rgba(69,47,62,.96), rgba(34,26,36,.98));
+  box-shadow: 0 14px 36px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.1);
+}
+html.tg-on #ct.tg-chat .ab-msg-image-link { border: 1px solid rgba(255,255,255,.12); box-shadow: 0 8px 22px rgba(0,0,0,.2); }
+html.tg-on #ct.tg-chat .ab-msg-image { border-radius: 14px; }
+html.tg-on #ct.tg-chat .ab-file-link { border-color: rgba(255,226,237,.16); background: rgba(255,255,255,.075); }
+html.tg-on #ct.tg-chat .ab-file-link::before { background: linear-gradient(145deg, rgba(226,159,183,.28), rgba(255,255,255,.07)); color: #f6dce6; }
+
+/* Inputs, buttons, switches and admin controls share consistent tactile states. */
+html.tg-on #ct :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),
+html.tg-on #ct .abx-field :is(input,select,textarea) {
+  border: 1px solid rgba(255,228,239,.14) !important; border-radius: 14px !important;
+  background: rgba(13,10,15,.38) !important; color: #fff4f8 !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.14); transition: border-color .2s, box-shadow .2s;
+}
+html.tg-on #ct :is(input,select,textarea)::placeholder { color: #b6a3ae !important; }
+html.tg-on #ct :is(input,select,textarea):focus { border-color: rgba(221,145,174,.68) !important; box-shadow: 0 0 0 3px rgba(201,111,148,.13), inset 0 1px 2px rgba(0,0,0,.12) !important; outline: none; }
+html.tg-on #ct :is(button,.b,.tgbtn,.tgpill,.tgcircle) { transition: transform .22s var(--ab51-ease), filter .2s, box-shadow .2s, background .2s; }
+html.tg-on #ct :is(button,.b,.tgbtn):active { transform: scale(.975); }
+html.tg-on #ct .b:not(.g):not(.d):not(.k) {
+  border: 1px solid rgba(255,220,235,.19) !important; border-radius: 14px !important;
+  background: linear-gradient(140deg, #b45b78, #87334f 75%, #702940) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 7px 18px rgba(94,30,54,.19);
+}
+html.tg-on #ct .b.g { border: 1px solid rgba(255,255,255,.12) !important; border-radius: 14px !important; background: rgba(255,255,255,.065) !important; color: #f6eaf0 !important; }
+html.tg-on #ct .abx-admin :is(section,.abx-card) { margin-block: 10px; }
+html.tg-on #ct .abx-admin :is(label,small) { color: #c2b1bb; }
+html.tg-on #ct .abx-chat-log { border: 1px solid rgba(255,255,255,.08); border-radius: 19px; background: rgba(9,7,11,.22); padding: 12px !important; }
+html.tg-on #ct .abx-bubble { max-width: 88%; padding: 10px 12px; border: 1px solid rgba(255,255,255,.09); border-radius: 16px; background: rgba(255,255,255,.065); box-shadow: 0 5px 15px rgba(0,0,0,.12); }
+html.tg-on #ct .abx-bubble.mine { border-color: rgba(231,166,190,.2); background: linear-gradient(145deg, rgba(157,74,103,.76), rgba(105,44,67,.84)); }
+html.tg-on #ct .abx-attachment-image { max-width: 100%; max-height: 340px; object-fit: contain; border-radius: 13px; }
+
+/* Snow toggle is quiet until hovered; never competes with the dock. */
+html.tg-on #ab-winter-toggle {
+  left: max(12px, env(safe-area-inset-left)); bottom: calc(100px + env(safe-area-inset-bottom));
+  width: 34px; height: 34px; border-color: rgba(255,237,245,.2);
+  color: #f1e6ed; background: rgba(40,27,39,.76);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 7px 18px rgba(0,0,0,.24);
+}
+html.tg-on:has(#ct.tg-chat) #ab-winter-toggle { bottom: calc(150px + env(safe-area-inset-bottom)); }
+html.tg-on #ab-winter-toggle[aria-pressed=true] { color: #e8f1fb; border-color: rgba(230,242,255,.35); box-shadow: 0 0 0 3px rgba(218,235,250,.06), 0 7px 18px rgba(0,0,0,.24); }
+
+/* Reduce motion and maintain legibility on small screens. */
+@media (max-width: 600px) {
+  html.tg-on #mn { padding-inline: 10px; }
+  html.tg-on #ct .abx-card { padding: 14px !important; border-radius: 19px !important; }
+  html.tg-on #ct.tg-chat .ph { margin-inline: 0; }
+  html.tg-on #ct.tg-chat #mb .bm { max-width: 88%; }
+  html.tg-on #tg-bar { width: calc(100vw - 14px); min-height: 74px; border-radius: 27px; }
+  html.tg-on #tg-bar .tg-tab .stk { width: 34px !important; height: 34px !important; }
+  html.tg-on #tg-bar .tg-tab .lb { font-size: 8.6px; }
+  html.tg-on #ab-winter-toggle { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  html.tg-on:has(#ct.tg-chat) #ab-winter-toggle { bottom: calc(146px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 360px) {
+  html.tg-on #tg-bar { padding: 5px; }
+  html.tg-on #tg-bar .tg-tab .stk { width: 31px !important; height: 31px !important; }
+  html.tg-on #tg-bar .tg-tab .lb { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.tg-on #ct :is(button,.b,.tgbtn,.tgpill,.tgcircle), html.tg-on #tg-bar,
+  html.tg-on #tg-bar .tg-thumb, html.tg-on #tg-bar .tg-tab,
+  html.tg-on #tg-bar .tg-tab .stk { transition: none !important; }
+}
